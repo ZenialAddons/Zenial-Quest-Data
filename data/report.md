@@ -6,21 +6,21 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 
 | Gebiet | Quests | Orte vollständig | Ziele mit Ort | EP | Stückzahlen | neu (ab 79007) |
 |---|---|---|---|---|---|---|
-| Orgrimmar | 249 | 224 | 196 | 155 | 195 | 56 |
+| Orgrimmar | 249 | 224 | 196 | 157 | 195 | 56 |
 | Brachland | 176 | 175 | 160 | 149 | 151 | 29 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
-| Hyjal | 136 | 135 | 121 | 113 | 63 | 136 |
-| Undercity | 136 | 135 | 125 | 80 | 88 | 43 |
+| Undercity | 136 | 135 | 126 | 89 | 88 | 43 |
+| Hyjal | 134 | 133 | 128 | 111 | 62 | 134 |
 | Östliche Pestländer | 125 | 101 | 82 | 66 | 119 | 9 |
-| Schlingendorntal | 120 | 120 | 106 | 101 | 110 | 19 |
+| Schlingendorntal | 119 | 119 | 105 | 101 | 110 | 18 |
 | Tirisfal | 117 | 115 | 115 | 101 | 78 | 61 |
 | Tanaris | 116 | 112 | 77 | 92 | 111 | 5 |
 | Silithus | 111 | 86 | 87 | 97 | 109 | 0 |
-| Durotar | 108 | 107 | 103 | 98 | 82 | 36 |
-| Die Insel Zephras | 96 | 0 | 31 | 90 | 38 | 96 |
+| Durotar | 107 | 107 | 102 | 97 | 81 | 35 |
+| Die Insel Zephras | 96 | 0 | 31 | 90 | 39 | 96 |
 | Naxxramas | 91 | 91 | 5 | 5 | 91 | 0 |
-| Mulgore | 89 | 89 | 83 | 76 | 53 | 44 |
-| Flusslande | 86 | 86 | 83 | 86 | 41 | 86 |
+| Mulgore | 90 | 89 | 84 | 77 | 54 | 45 |
+| Flusslande | 86 | 86 | 83 | 86 | 40 | 86 |
 | Zul'Gurub | 80 | 80 | 49 | 66 | 80 | 0 |
 | Teufelswald | 79 | 79 | 45 | 69 | 76 | 4 |
 | Thunder Bluff | 78 | 78 | 64 | 66 | 75 | 5 |
@@ -30,7 +30,7 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Azshara | 70 | 70 | 68 | 65 | 56 | 24 |
 | Silberwald | 68 | 68 | 66 | 62 | 54 | 18 |
 | Westliche Pestländer | 67 | 67 | 60 | 63 | 66 | 2 |
-| Winterspring | 59 | 58 | 52 | 40 | 53 | 10 |
+| Winterspring | 61 | 59 | 54 | 40 | 55 | 12 |
 | Un'Goro-Krater | 58 | 58 | 57 | 47 | 51 | 6 |
 | Desolace | 56 | 56 | 53 | 53 | 43 | 19 |
 | ohne Gebiet | 55 | 0 | 35 | 52 | 37 | 34 |
@@ -46,10 +46,10 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Alteractal | 33 | 29 | 23 | 20 | 31 | 0 |
 | Ödland | 31 | 31 | 27 | 27 | 27 | 3 |
 | Düsterbruch | 31 | 28 | 22 | 29 | 29 | 1 |
-| Ashenvale | 29 | 29 | 22 | 20 | 24 | 2 |
 | Blackrocktiefen | 29 | 29 | 28 | 26 | 25 | 2 |
 | Sümpfe des Elends | 28 | 28 | 27 | 26 | 24 | 6 |
-| Blackrockspitze | 26 | 22 | 24 | 26 | 22 | 1 |
+| Ashenvale | 28 | 28 | 21 | 19 | 23 | 1 |
+| Blackrockspitze | 26 | 22 | 24 | 26 | 23 | 1 |
 | Alteracgebirge | 25 | 25 | 24 | 19 | 20 | 11 |
 | Brennende Steppe | 25 | 25 | 17 | 18 | 23 | 1 |
 | Dämmerwald | 24 | 24 | 19 | 5 | 12 | 19 |
@@ -65,10 +65,10 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Uldaman | 13 | 13 | 12 | 13 | 12 | 0 |
 | Red Cloud Mesa | 12 | 12 | 12 | 12 | 12 | 1 |
 | Scholomance | 11 | 9 | 10 | 10 | 11 | 0 |
-| Zul'Farrak | 10 | 10 | 10 | 9 | 8 | 1 |
 | Ironforge | 10 | 10 | 10 | 3 | 10 | 0 |
 | Maraudon | 10 | 10 | 9 | 8 | 7 | 2 |
 | Die Höhlen des Wehklagens | 9 | 9 | 8 | 9 | 8 | 0 |
+| Zul'Farrak | 9 | 9 | 9 | 9 | 8 | 0 |
 | Die Ruinen von Lordaeron | 9 | 9 | 9 | 3 | 4 | 9 |
 | Westfall | 8 | 8 | 8 | 7 | 8 | 0 |
 | Blackfathom-Tiefe | 8 | 8 | 8 | 8 | 8 | 0 |
@@ -80,12 +80,12 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Ragefireabgrund | 6 | 6 | 6 | 6 | 6 | 0 |
 | Die Schwarzschlundfeste | 6 | 6 | 6 | 0 | 0 | 6 |
 | Dun Morogh | 5 | 5 | 5 | 3 | 5 | 0 |
+| Booty Bay | 5 | 5 | 5 | 1 | 0 | 5 |
 | Das Scharlachrote Kloster | 5 | 5 | 5 | 5 | 5 | 0 |
 | Holzschlundfeste | 5 | 5 | 5 | 5 | 5 | 0 |
 | Die Versunkene Stadt | 5 | 5 | 5 | 0 | 0 | 5 |
 | Ausgrabungsstätte: Sumpfland | 5 | 5 | 5 | 0 | 2 | 5 |
 | Feste Krol'dok | 5 | 5 | 4 | 2 | 1 | 5 |
-| Booty Bay | 4 | 4 | 4 | 1 | 0 | 4 |
 | Der Kral von Razorfen | 4 | 4 | 4 | 4 | 4 | 0 |
 | Die Schlägergrube | 4 | 4 | 4 | 2 | 3 | 4 |
 | Dalaran | 4 | 4 | 4 | 0 | 0 | 4 |
@@ -106,16 +106,19 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Camp Narache | 1 | 0 | 1 | 0 | 1 | 0 |
 | Gadgetzan | 1 | 1 | 1 | 0 | 1 | 1 |
 | Landendestrand | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zul'Farrak | 1 | 1 | 1 | 0 | 0 | 1 |
 | Darnassus | 1 | 1 | 1 | 0 | 1 | 0 |
+| Die Arena der Gurubashi | 1 | 1 | 1 | 0 | 1 | 1 |
 | Thoradinswall | 1 | 1 | 1 | 1 | 1 | 1 |
 | Insel Alcaz | 1 | 0 | 1 | 1 | 1 | 0 |
 | Onyxias Hort | 1 | 1 | 0 | 1 | 1 | 0 |
 | Ruinen von Ahn'Qiraj | 1 | 1 | 1 | 1 | 1 | 0 |
+| Ashenvale | 1 | 1 | 1 | 1 | 1 | 1 |
 | Holderwild | 1 | 1 | 1 | 1 | 0 | 1 |
 | Die Tiefengrabhügel | 1 | 1 | 1 | 0 | 0 | 1 |
-| **Summe** | 3837 | 3414 | 3039 | 2861 | 2965 | 1157 |
+| **Summe** | 3838 | 3414 | 3050 | 2870 | 2968 | 1158 |
 
-Nicht aufgenommen: kein Starter in den Daten (83)
+Nicht aufgenommen: kein Starter in den Daten (81)
 
 ### Handlung unklar
 
@@ -161,19 +164,19 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 
 | Gebiet | Quests | Orte vollständig | Ziele mit Ort | EP | Stückzahlen | neu (ab 79007) |
 |---|---|---|---|---|---|---|
-| Sturmwind | 255 | 253 | 238 | 186 | 197 | 63 |
-| Ironforge | 248 | 223 | 199 | 141 | 204 | 55 |
+| Sturmwind | 255 | 253 | 239 | 195 | 197 | 63 |
+| Ironforge | 248 | 223 | 199 | 143 | 204 | 55 |
 | Handwerk | 150 | 0 | 0 | 0 | 0 | 150 |
-| Wald von Elwynn | 140 | 140 | 116 | 92 | 109 | 47 |
-| Hyjal | 125 | 124 | 119 | 120 | 66 | 125 |
-| Schlingendorntal | 121 | 121 | 111 | 103 | 113 | 18 |
+| Wald von Elwynn | 140 | 140 | 116 | 91 | 109 | 47 |
+| Hyjal | 123 | 122 | 117 | 118 | 65 | 123 |
+| Schlingendorntal | 120 | 120 | 110 | 103 | 113 | 17 |
 | Östliche Pestländer | 119 | 95 | 77 | 61 | 113 | 8 |
 | Dun Morogh | 116 | 116 | 111 | 98 | 84 | 51 |
 | Tanaris | 113 | 110 | 75 | 90 | 109 | 5 |
 | Silithus | 111 | 86 | 86 | 97 | 109 | 0 |
 | Flusslande | 102 | 102 | 100 | 102 | 47 | 102 |
 | Dämmerwald | 99 | 99 | 94 | 78 | 85 | 26 |
-| Die Insel Zephras | 94 | 0 | 29 | 88 | 36 | 94 |
+| Die Insel Zephras | 94 | 0 | 29 | 88 | 37 | 94 |
 | Teldrassil | 91 | 91 | 90 | 89 | 73 | 28 |
 | Naxxramas | 91 | 91 | 5 | 5 | 91 | 0 |
 | Dunkelküste | 88 | 88 | 85 | 85 | 84 | 7 |
@@ -184,10 +187,10 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Ahn'Qiraj | 71 | 71 | 71 | 71 | 71 | 0 |
 | Westliche Pestländer | 69 | 69 | 62 | 65 | 69 | 1 |
 | Azshara | 65 | 65 | 62 | 60 | 49 | 27 |
-| Winterspring | 62 | 61 | 55 | 40 | 57 | 7 |
+| Winterspring | 64 | 62 | 57 | 40 | 59 | 9 |
 | Darnassus | 62 | 62 | 50 | 47 | 55 | 8 |
 | ohne Gebiet | 59 | 0 | 41 | 55 | 41 | 35 |
-| Rotkammgebirge | 58 | 57 | 46 | 45 | 40 | 18 |
+| Rotkammgebirge | 58 | 57 | 46 | 46 | 40 | 18 |
 | Westfall | 57 | 57 | 56 | 55 | 48 | 18 |
 | Desolace | 57 | 57 | 54 | 55 | 44 | 18 |
 | Ashenvale | 55 | 55 | 51 | 49 | 48 | 5 |
@@ -199,7 +202,7 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Sengende Schlucht | 41 | 40 | 40 | 33 | 37 | 1 |
 | Verwüstete Lande | 40 | 40 | 40 | 33 | 33 | 12 |
 | Ödland | 38 | 37 | 35 | 34 | 34 | 3 |
-| Alteracgebirge | 38 | 38 | 35 | 29 | 28 | 16 |
+| Alteracgebirge | 38 | 38 | 35 | 28 | 28 | 16 |
 | Arathihochland | 37 | 37 | 37 | 36 | 31 | 11 |
 | Hinterland | 37 | 37 | 32 | 17 | 20 | 20 |
 | Moonglade | 36 | 36 | 24 | 24 | 32 | 8 |
@@ -208,7 +211,7 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Alteractal | 32 | 30 | 22 | 19 | 31 | 0 |
 | Steinkrallengebirge | 28 | 28 | 27 | 26 | 24 | 4 |
 | Blackrocktiefen | 26 | 26 | 26 | 24 | 24 | 1 |
-| Blackrockspitze | 25 | 21 | 23 | 25 | 22 | 0 |
+| Blackrockspitze | 25 | 21 | 23 | 25 | 23 | 0 |
 | Gnomeregan | 23 | 23 | 23 | 17 | 23 | 0 |
 | Sümpfe des Elends | 22 | 22 | 21 | 20 | 19 | 7 |
 | Warsongschlucht | 22 | 22 | 5 | 15 | 22 | 2 |
@@ -218,34 +221,35 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Uldaman | 19 | 19 | 18 | 18 | 18 | 0 |
 | Nordhaintal | 18 | 18 | 18 | 18 | 15 | 6 |
 | Shadowglen | 16 | 15 | 16 | 15 | 15 | 2 |
-| Darkspear-Inseln | 16 | 15 | 4 | 6 | 4 | 16 |
+| Darkspear-Inseln | 16 | 16 | 4 | 6 | 4 | 16 |
 | Stratholme | 15 | 13 | 14 | 14 | 15 | 0 |
 | Der Blackrock | 13 | 1 | 10 | 13 | 12 | 0 |
 | Das Coldridgetal | 13 | 12 | 13 | 12 | 13 | 0 |
 | Scholomance | 11 | 9 | 10 | 10 | 11 | 0 |
 | Silberwald | 10 | 10 | 10 | 6 | 5 | 5 |
-| Zul'Farrak | 10 | 10 | 10 | 9 | 9 | 1 |
+| Zul'Farrak | 9 | 9 | 9 | 9 | 9 | 0 |
 | Maraudon | 9 | 9 | 8 | 8 | 7 | 1 |
 | Ausgrabungsstätte: Sumpfland | 9 | 9 | 9 | 3 | 4 | 9 |
 | Feste Krol'dok | 8 | 8 | 7 | 4 | 3 | 8 |
 | Versunkener Tempel | 7 | 7 | 6 | 7 | 7 | 0 |
 | Geschmolzener Kern | 7 | 7 | 6 | 2 | 7 | 0 |
-| Dalaran | 7 | 7 | 6 | 2 | 2 | 7 |
 | Durotar | 6 | 6 | 6 | 5 | 5 | 3 |
 | Das Verlies | 6 | 6 | 6 | 6 | 6 | 0 |
 | Die Todesminen | 6 | 6 | 6 | 5 | 5 | 1 |
 | Die Schwarzschlundfeste | 6 | 6 | 6 | 0 | 0 | 6 |
-| Gefängnis von Alcaz | 6 | 6 | 5 | 0 | 3 | 6 |
+| Gefängnis von Alcaz | 6 | 6 | 5 | 0 | 2 | 6 |
+| Booty Bay | 5 | 5 | 5 | 1 | 0 | 5 |
 | Die Höhlen des Wehklagens | 5 | 5 | 5 | 5 | 4 | 0 |
 | Blackfathom-Tiefe | 5 | 5 | 5 | 5 | 5 | 0 |
 | Die Hügel von Razorfen | 5 | 5 | 5 | 4 | 4 | 1 |
 | Undercity | 5 | 5 | 4 | 2 | 4 | 0 |
 | Holzschlundfeste | 5 | 5 | 5 | 5 | 5 | 0 |
 | Die Versunkene Stadt | 5 | 5 | 5 | 0 | 0 | 5 |
-| Booty Bay | 4 | 4 | 4 | 1 | 0 | 4 |
 | Rut'theran | 4 | 4 | 4 | 4 | 4 | 0 |
 | Der Kral von Razorfen | 4 | 4 | 4 | 4 | 4 | 0 |
 | Die Schlägergrube | 4 | 4 | 4 | 2 | 3 | 4 |
+| Dalaran | 4 | 4 | 4 | 0 | 1 | 4 |
+| Dalaran | 4 | 4 | 2 | 2 | 1 | 4 |
 | Die Halle der Thanen | 4 | 4 | 4 | 0 | 1 | 4 |
 | Dalaran | 3 | 3 | 3 | 3 | 3 | 3 |
 | Das Scharlachrote Kloster | 3 | 3 | 3 | 2 | 2 | 1 |
@@ -269,14 +273,15 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Mulgore | 1 | 1 | 1 | 0 | 1 | 0 |
 | Gadgetzan | 1 | 1 | 1 | 0 | 1 | 1 |
 | Landendestrand | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zul'Farrak | 1 | 1 | 1 | 0 | 0 | 1 |
+| Die Arena der Gurubashi | 1 | 1 | 1 | 0 | 1 | 1 |
 | Thoradinswall | 1 | 1 | 1 | 1 | 1 | 1 |
 | Insel Alcaz | 1 | 0 | 1 | 1 | 1 | 0 |
 | Onyxias Hort | 1 | 1 | 0 | 1 | 1 | 0 |
 | Ruinen von Ahn'Qiraj | 1 | 1 | 1 | 1 | 1 | 0 |
-| Dalaran | 1 | 1 | 0 | 0 | 0 | 1 |
 | Holderwild | 1 | 1 | 1 | 1 | 1 | 1 |
 | Die Tiefengrabhügel | 1 | 1 | 1 | 0 | 0 | 1 |
-| **Summe** | 4129 | 3707 | 3335 | 3162 | 3252 | 1240 |
+| **Summe** | 4130 | 3708 | 3337 | 3170 | 3255 | 1241 |
 
 Nicht aufgenommen: kein Starter in den Daten (78)
 

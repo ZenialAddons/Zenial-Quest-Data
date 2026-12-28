@@ -1,38 +1,38 @@
 {
  "schema": 1,
- "revision": "eb8650821a8bd338",
+ "revision": "2f42df0ecff56f76",
  "game": "1.60.1.71619",
  "files": {
   "horde": {
    "file": "quest-horde.json",
-   "sha256": "d8fb773f56a8beff003eb28ab75f37baf98e2364c586fb2a6cdb1e1e72ca4fcc",
-   "bytes": 3137946,
+   "sha256": "550d37b9db9f3a22c9aeeb792894871e963d2e8b936bc97ec456d19012373c4e",
+   "bytes": 3141299,
    "counts": {
-    "quests": 3837,
-    "npcs": 5640,
-    "objects": 883,
-    "items": 2417,
+    "quests": 3838,
+    "npcs": 5648,
+    "objects": 885,
+    "items": 2418,
     "places": 6738,
-    "withXp": 2861,
-    "new": 1157,
-    "withGerman": 3633,
+    "withXp": 2870,
+    "new": 1158,
+    "withGerman": 3647,
     "flightPoints": 36,
-    "inns": 31
+    "inns": 30
    }
   },
   "alliance": {
    "file": "quest-alliance.json",
-   "sha256": "a34ea663da5a9757a4317df4686d09c50a7cec2e86b9a574c39ae108d75da124",
-   "bytes": 3296064,
+   "sha256": "73c95bff530b71c7103c10306332bcdd90fc15c48a098d8e769e24ae6331db86",
+   "bytes": 3297828,
    "counts": {
-    "quests": 4129,
-    "npcs": 6065,
+    "quests": 4130,
+    "npcs": 6073,
     "objects": 967,
-    "items": 2413,
-    "places": 6965,
-    "withXp": 3162,
-    "new": 1240,
-    "withGerman": 3941,
+    "items": 2415,
+    "places": 6959,
+    "withXp": 3170,
+    "new": 1241,
+    "withGerman": 3947,
     "flightPoints": 37,
     "inns": 33
    }
@@ -49,7 +49,7 @@
    "name": "Questie/QuestieDB (Forever release)",
    "url": "https://github.com/Questie/QuestieDB",
    "license": "GPL-3.0 terms, see README",
-   "version": "v1.1.17 (f310acfb7b5a)"
+   "version": "v1.1.18 (b300c29c62c0)"
   },
   {
    "name": "vmangos/core (db_latest, db-sqlite)",
