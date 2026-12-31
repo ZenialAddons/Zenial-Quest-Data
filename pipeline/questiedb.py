@@ -4,7 +4,7 @@ The release ZIP is untrusted data. Only a fixed set of files is taken from it
 (TOC, schema files, XP tables, zone tables); nothing is ever executed. The Lua
 schema files and XP tables are read with regular expressions only.
 
-TOC layout (see QuestieDB docs/storage-format.md, contract version 7):
+TOC layout (see QuestieDB docs/storage-format.md, contract version 6 and newer):
   ## X-<Type>-IDS:           base64(zlib(CBOR id array))
   ## X-<Type>-<id>-S:        base64(CBOR scalar row), map or list, key "p" = table presence mask
   ## X-<Type>-<id>-<field>:  base64(CBOR table)
@@ -32,8 +32,9 @@ else:
     from . import cbor, fetch
 
 RELEASES_URL = "https://api.github.com/repos/Questie/QuestieDB/releases?per_page=30"
-# Contract 7 is the preview build, 6 is the stable v1.1.15 release; both use the same storage layout.
-SUPPORTED_CONTRACTS = ("6", "7")
+# The number counts the Lua API of the addon, not the storage layout: 7 and 8 only added functions. So a newer one is no
+# reason to stop. A changed layout fails in the decoder or in pipeline/validate.py.
+MIN_CONTRACT = 6
 FLAVOR = "Forever"
 CACHE_DIR = os.path.join(fetch.CACHE, "questiedb")
 
@@ -344,8 +345,8 @@ class QuestieDB:
         with open(toc, "r", encoding="utf-8") as fh:
             self._kv = parse_toc(fh.read())
         contract = self._kv.get("X-Contract-Version")
-        if contract not in SUPPORTED_CONTRACTS:
-            raise QuestieDBError("unsupported QuestieDB contract version %r (supported: %s)" % (contract, ", ".join(SUPPORTED_CONTRACTS)))
+        if not re.fullmatch(r"[0-9]{1,6}", contract or "") or int(contract) < MIN_CONTRACT:
+            raise QuestieDBError("unsupported QuestieDB contract version %r (needed: %d or newer)" % (contract, MIN_CONTRACT))
         if self._kv.get("X-Flavor") != FLAVOR:
             raise QuestieDBError("unexpected flavor %r (expected %s)" % (self._kv.get("X-Flavor"), FLAVOR))
         self.build_commit = self._kv.get("X-BUILD-COMMIT")

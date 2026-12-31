@@ -18,11 +18,12 @@ This project is not affiliated with or endorsed by Blizzard Entertainment. World
 |---|---|---|
 | [Questie/QuestieDB](https://github.com/Questie/QuestieDB) Forever release (`QuestieDB-<version>-Forever.zip`, newest stable release) | the merged Forever data set: quests with prerequisites, starters, finishers, objectives; NPC and object spawns and levels; item drops and vendors; German names; quest XP (`support/Forever/QuestXP`); dungeon entrances | the Questie team allows copies under GPL-3.0 terms, see its [LICENSE.md](https://github.com/Questie/QuestieDB/blob/master/LICENSE.md) |
 | [vmangos/core](https://github.com/vmangos/core/releases/tag/db_latest) release `db_latest`, asset `db-sqlite-*.zip` | objective counts, loot chances, quest type (group, dungeon), time limits, event quests, XP of Classic quests QuestieDB has no XP for | GPL-2.0-or-later |
+| [ATTWoWAddon/AllTheThings](https://github.com/ATTWoWAddon/AllTheThings) folder `.contrib/.db/forever` | second source, only for what the two above leave open: objectives of quests QuestieDB has none for, and missing objective counts | MIT |
 | [wago.tools](https://wago.tools/db2) game tables (build of product `wowf`) | zone map rectangles (`UiMapAssignment`), zone and map names (en/de), flight points and flight paths | game data, fetched politely and cached per build |
 
 This repository is licensed under GPL-3.0 (see `LICENSE`).
 
-Downloaded files are treated as untrusted data: they are cached in `.cache/` and never executed. The QuestieDB release is a TOC file whose metadata lines carry base64 CBOR rows; they are read by a small own CBOR decoder. Lua support files are read line by line as text. SQLite is opened read-only, only the expected files are taken out of ZIPs, downloads have size limits, and the QuestieDB ZIP is checked against the SHA-256 in its `release.json`.
+Downloaded files are treated as untrusted data: they are cached in `.cache/` and never executed. The QuestieDB release is a TOC file whose metadata lines carry base64 CBOR rows; they are read by a small own CBOR decoder. Lua support files are read line by line as text; from the AllTheThings files a small scanner reads only the quest objectives, and each file is checked against its git hash. SQLite is opened read-only, only the expected files are taken out of ZIPs, downloads have size limits, and the QuestieDB ZIP is checked against the SHA-256 in its `release.json`.
 
 ## Data format
 
@@ -117,5 +118,5 @@ python -m pipeline.validate
 ## Known limits
 
 - Positions are spawn points, not paths: walking distances are straight lines.
-- Objective counts and drop chances come from vmangos and are missing for quests and items new in Forever.
+- Drop chances come from vmangos and are missing for items new in Forever. Objective counts come from vmangos, the objective text and AllTheThings; some quests new in Forever still have none.
 - XP is the full value; the game lowers it for quests far below the character's level.

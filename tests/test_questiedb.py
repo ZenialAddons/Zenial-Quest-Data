@@ -211,6 +211,10 @@ class QuestieDBTest(unittest.TestCase):
             QuestieDB(self.folder)
         self.assertIn("contract", str(ctx.exception))
 
+    def test_newer_contract_version(self):
+        write_tree(self.folder, make_toc(contract="12"))         # counts the Lua API, the storage layout stays
+        self.assertEqual(QuestieDB(self.folder).contract, 12)
+
     def test_wrong_flavor(self):
         write_tree(self.folder, make_toc(flavor="Vanilla"))
         with self.assertRaises(QuestieDBError):

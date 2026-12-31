@@ -159,6 +159,44 @@ class ActTest(unittest.TestCase):
         self.assertEqual(b._yields({"n1": 0.00021, "n2": 0.4804, "n3": None}), {"n1": 0.00021, "n2": 0.48})
 
 
+class SecondSourceTest(unittest.TestCase):
+    """AllTheThings only fills what is open."""
+
+    def objectives(self, att, objectives=None, text="Do it.", item=None):
+        quest = {"name": "Q", "questLevel": 5, "startedBy": [[9]], "finishedBy": [[9]], "objectivesText": [text],
+                 "objectives": objectives, "sourceItemId": item}
+        db = FakeDB(quest, {7: npc("Wolf"), 8: npc("Bear"), 9: npc("Giver", "H")}, {50: {"name": "Staff", "class": 12}})
+        return quests.FactionBuilder(db, None, FakeWorld(), {}, "H", (), (), {1: att}).build().quests[1]["o"]
+
+    @staticmethod
+    def entry(n=(), items=(), **more):
+        return dict({"i": 1, "n": list(n), "o": [], "items": list(items), "coords": []}, **more)
+
+    def test_missing_objective(self):
+        o, = self.objectives([self.entry([7, 8], count=10, text="Beasts slain")])
+        self.assertEqual((o["t"], o["id"], o["c"], len(o["p"])), ("kill", ["n", 7], 10, 1))
+
+    def test_unclear_objectives_are_left_out(self):
+        kill = self.entry([7], count=1, text="Wolf slain")
+        self.assertEqual(self.objectives([kill, self.entry([8], count=1, text="Learn more from Bear")]), [])
+        self.assertEqual(self.objectives([self.entry([9])]), [])                                   # the NPC to report to
+        self.assertEqual(self.objectives([self.entry([], [50], count=1, text="Staff")], item=50), [])  # handed out
+
+    def test_only_the_count_is_added(self):
+        known = [[[7, None, 0]]]
+        att = [self.entry([7], count=6, text="Wolf slain"), self.entry([8], count=3, text="Bear slain")]
+        o, = self.objectives(att, known)
+        self.assertEqual((o["id"], o["c"]), (["n", 7], 6))
+        o, = self.objectives(att, known, "Kill 4 Wolves.")
+        self.assertEqual(o["c"], 4)                                                                # what is known stays
+
+    def test_count_of_a_group_and_of_the_item_used(self):
+        known = [None, None, None, None, [[[7, 8], 9, None, 0], [[7, 8], 9, None, 17]]]
+        att = [self.entry([7, 8], count=10, text="Beasts slain"), self.entry([], [50], count=1, text="Test the Staff")]
+        kill, use = self.objectives(att, known, item=50)
+        self.assertEqual((kill["c"], use["a"], use["u"], use["c"]), (10, "useitem", 50, 1))
+
+
 class DungeonFileTest(unittest.TestCase):
     def test_read_dungeons(self):
         text = ('local dungeons = {\n'

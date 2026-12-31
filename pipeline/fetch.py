@@ -5,7 +5,9 @@ Copied from Zenial-Gear-Data (pipeline/fetch.py, GPL-3.0) and trimmed to the tab
 Everything fetched here is untrusted data. Files are only ever parsed as data
 (CSV, a small Lua table literal parser, read-only SQLite) and never executed.
 """
+import concurrent.futures
 import csv
+import hashlib
 import io
 import json
 import os
@@ -15,6 +17,7 @@ import shutil
 import sqlite3
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -26,6 +29,9 @@ WAGO_PRODUCT = "wowf"
 WAGO_BUILDS_URL = "https://wago.tools/api/builds"
 WAGO_CSV_URL = "https://wago.tools/db2/{table}/csv?build={build}&locale={locale}"
 VMANGOS_RELEASE_URL = "https://api.github.com/repos/vmangos/core/releases/tags/db_latest"
+
+ATT_REPO = "ATTWoWAddon/AllTheThings"
+ATT_FOLDER = ".contrib/.db/forever"
 
 MAX_CSV_BYTES = 80 * 1024 * 1024
 MAX_LUA_BYTES = 40 * 1024 * 1024
@@ -188,6 +194,55 @@ def fetch_vmangos(offline=False):
                 shutil.copyfileobj(src, dst, 1 << 20)
             os.replace(tmp, out)
     return out, tag
+
+
+def _blob_sha(data):
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def fetch_att(offline=False):
+    """Return {file name: text} of the Lua files of AllTheThings for Forever. Each is cached under its git hash, which is
+    checked, so only changed files are loaded again."""
+    base = os.path.join(CACHE, "att")
+    listing = os.path.join(base, "files.json")
+    if offline:
+        if not os.path.exists(listing):
+            raise FetchError("offline and no AllTheThings cache")
+        with open(listing, "r", encoding="utf-8") as fh:
+            files = json.load(fh)
+    else:
+        commit = json.loads(_get("https://api.github.com/repos/%s/commits/HEAD" % ATT_REPO, 5 << 20,
+                                 "application/vnd.github+json").decode("utf-8")).get("sha")
+        if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+            raise FetchError("unexpected AllTheThings commit")
+        tree = json.loads(_get("https://api.github.com/repos/%s/git/trees/%s?recursive=1" % (
+            ATT_REPO, urllib.parse.quote("%s:%s" % (commit, ATT_FOLDER), safe="")), 20 << 20,
+            "application/vnd.github+json").decode("utf-8"))
+        if tree.get("truncated"):
+            raise FetchError("the file list of AllTheThings is not complete")
+        files = {e["path"]: e["sha"] for e in tree.get("tree") or [] if e.get("type") == "blob"
+                 and e["path"].endswith(".lua") and not e["path"].startswith(".config/")
+                 and re.fullmatch(r"[0-9a-f]{40}", e["sha"])}
+        if not files:
+            raise FetchError("no AllTheThings files for Forever")
+
+        def load(entry):
+            name, sha = entry
+            data = _get("https://raw.githubusercontent.com/%s/%s/%s" % (
+                ATT_REPO, commit, urllib.parse.quote(ATT_FOLDER + "/" + name)), MAX_LUA_BYTES)
+            if _blob_sha(data) != sha:
+                raise FetchError("wrong content for " + name)
+            _write(os.path.join(base, sha + ".lua"), data)
+
+        missing = {sha: name for name, sha in files.items() if not os.path.exists(os.path.join(base, sha + ".lua"))}
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            list(pool.map(load, [(name, sha) for sha, name in missing.items()]))
+        _write(listing, json.dumps(files, sort_keys=True).encode("utf-8"))
+    texts = {}
+    for name, sha in sorted(files.items()):
+        with open(os.path.join(base, sha + ".lua"), "r", encoding="utf-8", errors="replace") as fh:
+            texts[name] = fh.read()
+    return texts
 
 
 def open_sqlite_readonly(path):

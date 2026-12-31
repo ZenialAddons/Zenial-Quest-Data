@@ -252,13 +252,15 @@ class Places(object):
 
 
 class FactionBuilder(object):
-    def __init__(self, qdb, vm, world, dungeons, faction, events=(), acts=()):
+    def __init__(self, qdb, vm, world, dungeons, faction, events=(), acts=(), att=None):
         self.q, self.vm, self.w = qdb, vm, world
         self._there = {}
         self.faction = faction
         self.mask = FACTIONS[faction]
         self.events = set(events)
         self.acts = {(e["quest"], e["target"]): e for e in acts}     # overrides/acts.json
+        self.att = att or {}                                           # objectives of AllTheThings (pipeline/att.py)
+        self.filled = []                                               # quests whose objectives come from there
         self.chances = {}                                              # (source, item) -> chance of at least one
         self.unsure = []                                               # objectives whose act the sources do not settle
         self.places = Places(world, dungeons)
@@ -680,7 +682,50 @@ class FactionBuilder(object):
                     yields[key] = None if v is None else v * 0.5
         return srcs, yields
 
+    def _att_objectives(self, qid, rec):
+        """The objectives of AllTheThings in the form of QuestieDB's field `objectives`, for a quest QuestieDB has none for.
+        None unless every one of them is clear: creatures to kill, an object, or an item the quest does not hand out."""
+        creatures, objects, items, groups = [], [], [], []
+        for o in self.att.get(qid) or ():
+            if "count" not in o:
+                return None                              # only a mark for the map or the NPC to report to
+            wanted = [i for i in o["items"] if i != rec.get("sourceItemId")]
+            if len(o["items"]) == 1 and wanted and wanted[0] in self.q.items:
+                items.append([wanted[0]])
+            elif o["n"] and not o["items"] and TEXT_KILL.search(o["text"]):
+                if len(o["n"]) == 1:
+                    creatures.append([o["n"][0]])
+                else:
+                    groups.append([o["n"], o["n"][0]])
+            elif len(o["o"]) == 1 and not o["items"] and not o["n"]:
+                objects.append([o["o"][0]])
+            else:
+                return None
+        return [creatures, objects, items, None, groups, None] if creatures or objects or items or groups else None
+
+    def _att_count(self, qid, o, ids=()):
+        """How many an objective asks for according to AllTheThings, None when it does not say it clearly."""
+        kind, ident = o["id"]
+        key, wanted = ("items", {o["u"]}) if o.get("u") else ("items" if kind == "i" else kind, {ident} | set(ids))
+        found = {a["count"] for a in self.att.get(qid) or () if "count" in a and wanted & set(a[key])}
+        return found.pop() if len(found) == 1 else None
+
     def _objectives(self, qid, rec, vm):
+        if not any(rec.get(k) for k in ("objectives", "triggerEnd", "extraObjectives")):
+            more = self._att_objectives(qid, rec)
+            if more:
+                rec = dict(rec, objectives=more)
+                self.filled.append(qid)
+        out, groups = self._objectives_of(qid, rec, vm)
+        for i, o in enumerate(out):
+            if o["t"] in ("kill", "use", "object", "item") and not o.get("c"):
+                c = self._att_count(qid, o, groups.get(i, ()))
+                if c:
+                    o["c"] = c
+        return out
+
+    def _objectives_of(self, qid, rec, vm):
+        """(objectives, {index in them: all creatures that count for it})"""
         obj = _list(rec.get("objectives"), 6)
         quest_level = rec.get("questLevel") or 0
 
@@ -692,7 +737,7 @@ class FactionBuilder(object):
                 return 0, False
             return lv, elite
 
-        out = []
+        out, groups = [], {}
         counts = {}
         cast = False
         casts = {}
@@ -736,6 +781,7 @@ class FactionBuilder(object):
                                       casts.get("n%d" % (base or 0), 0), texts))
             if isinstance(e[2], str):
                 o["x"] = e[2]
+            groups[len(out)] = ids
             out.append(o)
         for entry in obj[0] or ():
             e = _list(entry, 3)
@@ -824,7 +870,7 @@ class FactionBuilder(object):
                 if isinstance(e[3], (int, float)):
                     o["i"] = int(e[3])
                 out.append(o)
-        return out
+        return out, groups
 
     # ------------------------------------------------------------------ travel
     def travel(self, nodes, paths):

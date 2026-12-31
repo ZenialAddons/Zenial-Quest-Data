@@ -8,7 +8,7 @@ import json
 import os
 import sys
 
-from . import fetch, questiedb, quests as questlib, world as worldlib
+from . import att, fetch, questiedb, quests as questlib, world as worldlib
 
 SCHEMA = 1
 ROOT = fetch.ROOT
@@ -153,6 +153,9 @@ def report(world, results):
         if reasons:
             lines.append("Nicht aufgenommen: " + ", ".join("%s (%d)" % (k, v) for k, v in sorted(reasons.items())))
             lines.append("")
+        if builder.filled:
+            lines += ["Ziele aus AllTheThings, weil QuestieDB keine hat: " + ", ".join(
+                "%d %s" % (qid, builder.quests[qid]["n"]) for qid in sorted(builder.filled) if qid in builder.quests), ""]
         lines += ["### Handlung unklar", "",
                   "Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg dabei ist. Geprüfte kommen nach "
                   "`overrides/acts.json`.", "",
@@ -185,11 +188,12 @@ def build(build_id=None, offline=False, qdb_tag=None, out_dir=None):
     paths = world.flight_paths(nodes)
     over = load_overrides("quests")
     acts = load_acts()
+    objectives = att.load(fetch.fetch_att(offline))
 
     os.makedirs(out_dir, exist_ok=True)
     results, files = [], {}
     for faction, name in FILES:
-        b = questlib.FactionBuilder(qdb, vm, world, dungeons, faction, events, acts).build()
+        b = questlib.FactionBuilder(qdb, vm, world, dungeons, faction, events, acts, objectives).build()
         apply_overrides(b, over)
         travel = b.travel(nodes, paths)
         head = [("schema", SCHEMA), ("game", build_id), ("faction", faction), ("travel", travel)]
@@ -220,6 +224,8 @@ def build(build_id=None, offline=False, qdb_tag=None, out_dir=None):
              "license": "GPL-3.0 terms, see README", "version": "%s (%s)" % (q_info["tag"], q_info.get("build_commit", "")[:12])},
             {"name": "vmangos/core (db_latest, db-sqlite)", "url": "https://github.com/vmangos/core/releases/tag/db_latest",
              "license": "GPL-2.0-or-later", "version": vm_tag},
+            {"name": "ATTWoWAddon/AllTheThings (Forever quests)", "url": "https://github.com/ATTWoWAddon/AllTheThings",
+             "license": "MIT", "version": "master"},
         ],
     }
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:

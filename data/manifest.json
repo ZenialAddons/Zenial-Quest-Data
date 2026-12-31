@@ -1,38 +1,38 @@
 {
  "schema": 1,
- "revision": "2f42df0ecff56f76",
+ "revision": "44710d498534882f",
  "game": "1.60.1.71619",
  "files": {
   "horde": {
    "file": "quest-horde.json",
-   "sha256": "550d37b9db9f3a22c9aeeb792894871e963d2e8b936bc97ec456d19012373c4e",
-   "bytes": 3141299,
+   "sha256": "65abc08a9ba38318d890fdcbb72fed2487ac3e5680e2e8b9f3c1ffa2d85be0de",
+   "bytes": 3150041,
    "counts": {
-    "quests": 3838,
-    "npcs": 5648,
-    "objects": 885,
-    "items": 2418,
-    "places": 6738,
-    "withXp": 2870,
-    "new": 1158,
-    "withGerman": 3647,
+    "quests": 3842,
+    "npcs": 5664,
+    "objects": 898,
+    "items": 2423,
+    "places": 6756,
+    "withXp": 2894,
+    "new": 1162,
+    "withGerman": 3652,
     "flightPoints": 36,
     "inns": 30
    }
   },
   "alliance": {
    "file": "quest-alliance.json",
-   "sha256": "73c95bff530b71c7103c10306332bcdd90fc15c48a098d8e769e24ae6331db86",
-   "bytes": 3297828,
+   "sha256": "801cbb5fd8d600e35bbfafb3fe3fad30b2018b5a58ce17c9b5e071e14569f60c",
+   "bytes": 3308247,
    "counts": {
-    "quests": 4130,
-    "npcs": 6073,
-    "objects": 967,
-    "items": 2415,
-    "places": 6959,
-    "withXp": 3170,
-    "new": 1241,
-    "withGerman": 3947,
+    "quests": 4134,
+    "npcs": 6090,
+    "objects": 980,
+    "items": 2422,
+    "places": 6989,
+    "withXp": 3193,
+    "new": 1245,
+    "withGerman": 3952,
     "flightPoints": 37,
     "inns": 33
    }
@@ -49,13 +49,19 @@
    "name": "Questie/QuestieDB (Forever release)",
    "url": "https://github.com/Questie/QuestieDB",
    "license": "GPL-3.0 terms, see README",
-   "version": "v1.1.18 (b300c29c62c0)"
+   "version": "v1.1.20 (b43d842c7adb)"
   },
   {
    "name": "vmangos/core (db_latest, db-sqlite)",
    "url": "https://github.com/vmangos/core/releases/tag/db_latest",
    "license": "GPL-2.0-or-later",
-   "version": "a69907e"
+   "version": "dde6cb9"
+  },
+  {
+   "name": "ATTWoWAddon/AllTheThings (Forever quests)",
+   "url": "https://github.com/ATTWoWAddon/AllTheThings",
+   "license": "MIT",
+   "version": "master"
   }
  ]
 }
