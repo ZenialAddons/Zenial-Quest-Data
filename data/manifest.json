@@ -55,7 +55,7 @@
    "name": "vmangos/core (db_latest, db-sqlite)",
    "url": "https://github.com/vmangos/core/releases/tag/db_latest",
    "license": "GPL-2.0-or-later",
-   "version": "dde6cb9"
+   "version": "1dfbc6b"
   },
   {
    "name": "ATTWoWAddon/AllTheThings (Forever quests)",
