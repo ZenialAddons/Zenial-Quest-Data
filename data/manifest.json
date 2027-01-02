@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "revision": "44710d498534882f",
+ "revision": "f2f77d32420c8480",
  "game": "1.60.1.71619",
  "files": {
   "horde": {
    "file": "quest-horde.json",
-   "sha256": "65abc08a9ba38318d890fdcbb72fed2487ac3e5680e2e8b9f3c1ffa2d85be0de",
-   "bytes": 3150041,
+   "sha256": "417174e83fd224f0688c5b0e8ca840a8881bb2d72ba21d3bfbcd04912554af40",
+   "bytes": 3150047,
    "counts": {
     "quests": 3842,
     "npcs": 5664,
@@ -22,8 +22,8 @@
   },
   "alliance": {
    "file": "quest-alliance.json",
-   "sha256": "801cbb5fd8d600e35bbfafb3fe3fad30b2018b5a58ce17c9b5e071e14569f60c",
-   "bytes": 3308247,
+   "sha256": "6e4fe3c5875935eef043b104b22f8ec780227a14dc65f7820d2c8f589bf07e18",
+   "bytes": 3308253,
    "counts": {
     "quests": 4134,
     "npcs": 6090,
@@ -55,7 +55,7 @@
    "name": "vmangos/core (db_latest, db-sqlite)",
    "url": "https://github.com/vmangos/core/releases/tag/db_latest",
    "license": "GPL-2.0-or-later",
-   "version": "1dfbc6b"
+   "version": "62def69"
   },
   {
    "name": "ATTWoWAddon/AllTheThings (Forever quests)",

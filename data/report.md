@@ -67,7 +67,7 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Ironforge | 11 | 11 | 11 | 3 | 11 | 1 |
 | Scholomance | 11 | 9 | 10 | 10 | 11 | 0 |
 | Maraudon | 10 | 10 | 9 | 8 | 9 | 2 |
-| Die Höhlen des Wehklagens | 9 | 9 | 8 | 9 | 8 | 0 |
+| Die Höhlen des Wehklagens | 9 | 9 | 8 | 9 | 9 | 0 |
 | Zul'Farrak | 9 | 9 | 9 | 9 | 8 | 0 |
 | Die Ruinen von Lordaeron | 9 | 9 | 9 | 3 | 9 | 9 |
 | Westfall | 8 | 8 | 8 | 7 | 8 | 0 |
@@ -116,7 +116,7 @@ Je Gebiet: Quests der Fraktion, davon mit Starter- und Abgabeort, mit Orten für
 | Ashenvale | 1 | 1 | 1 | 1 | 1 | 1 |
 | Holderwild | 1 | 1 | 1 | 1 | 1 | 1 |
 | Die Tiefengrabhügel | 1 | 1 | 1 | 0 | 0 | 1 |
-| **Summe** | 3842 | 3419 | 3054 | 2894 | 3297 | 1162 |
+| **Summe** | 3842 | 3419 | 3054 | 2894 | 3298 | 1162 |
 
 Nicht aufgenommen: kein Starter in den Daten (85)
 
@@ -243,7 +243,7 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Die Schwarzschlundfeste | 6 | 6 | 6 | 0 | 6 | 6 |
 | Gefängnis von Alcaz | 6 | 6 | 4 | 1 | 5 | 6 |
 | Booty Bay | 5 | 5 | 5 | 1 | 4 | 5 |
-| Die Höhlen des Wehklagens | 5 | 5 | 5 | 5 | 4 | 0 |
+| Die Höhlen des Wehklagens | 5 | 5 | 5 | 5 | 5 | 0 |
 | Blackfathom-Tiefe | 5 | 5 | 5 | 5 | 5 | 0 |
 | Die Hügel von Razorfen | 5 | 5 | 5 | 4 | 5 | 1 |
 | Undercity | 5 | 5 | 4 | 2 | 4 | 0 |
@@ -285,7 +285,7 @@ Ziele, bei denen sich die Belege widersprechen oder ein Gegenstand ohne Beleg da
 | Ruinen von Ahn'Qiraj | 1 | 1 | 1 | 1 | 1 | 0 |
 | Holderwild | 1 | 1 | 1 | 1 | 1 | 1 |
 | Die Tiefengrabhügel | 1 | 1 | 1 | 0 | 0 | 1 |
-| **Summe** | 4134 | 3713 | 3338 | 3193 | 3595 | 1245 |
+| **Summe** | 4134 | 3713 | 3338 | 3193 | 3596 | 1245 |
 
 Nicht aufgenommen: kein Starter in den Daten (103)
 
